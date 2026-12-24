@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify your income: T4 check</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Verify your income</h1>
+  <p class="lead">Enter your details and upload your most recent T4. We compare the two and show you the result right away. An advisor reviews anything we can’t confirm automatically.</p>
+
+  <section class="card" id="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">Your details</h2>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <p class="hint" id="name-hint">As it appears on your T4.</p>
+        <input type="text" id="name" autocomplete="name" aria-describedby="name-hint name-err" required>
+        <div class="err" id="name-err"></div>
+      </div>
+      <div class="field">
+        <label for="employer">Employer name</label>
+        <p class="hint" id="employer-hint">The company that issued your T4.</p>
+        <input type="text" id="employer" autocomplete="organization" aria-describedby="employer-hint employer-err" required>
+        <div class="err" id="employer-err"></div>
+      </div>
+      <div class="field">
+        <label for="income">Annual employment income (CAD)</label>
+        <p class="hint" id="income-hint">The amount you expect to match Box 14 of your T4.</p>
+        <input type="text" id="income" inputmode="decimal" aria-describedby="income-hint income-err" required>
+        <div class="err" id="income-err"></div>
+      </div>
+      <div class="field">
+        <label for="file">T4 document</label>
+        <p class="hint" id="file-hint">PDF, JPG or PNG, up to 10 MB. A clear phone photo works.</p>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="file-hint file-err">
+          <span id="drop-text"><strong>Choose a file</strong> or drop it here</span>
+        </div>
+        <input type="file" id="file" accept="application/pdf,image/jpeg,image/png" class="hidden">
+        <div class="err" id="file-err"></div>
+      </div>
+      <div class="actions"><button class="primary" id="submit" type="submit">Check my T4</button></div>
+      <div class="notice hidden" id="demo-notice">Demo mode: no API key is set on the server, so the T4 contents are simulated. Add <code>ANTHROPIC_API_KEY</code> to read real documents.</div>
+    </form>
+  </section>
+
+  <section class="card hidden" id="results-card" aria-labelledby="results-title" aria-live="polite">
+    <h2 id="results-title">Your results</h2>
+    <div id="summary"></div>
+    <div id="results"></div>
+    <p class="hint" id="income-note">Box 14 shows income for a past tax year, so it can differ from your current salary.</p>
+    <div class="actions">
+      <button class="secondary" id="edit" type="button">Edit my details</button>
+      <button class="secondary" id="reupload" type="button">Upload a different T4</button>
+    </div>
+  </section>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
